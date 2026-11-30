@@ -847,7 +847,8 @@
   \ifcsname qrCode-\the\@qrCode\endcsname
     \def\@qrCodePage{\csuse{qrCode-\the\@qrCode}}%
   \fi
-  \nopagebreak[4]
+  \nopagebreak[4]%
+  \noindent
   \ifodd\numexpr\@qrCodePage
   \else
     \smash{%
