@@ -768,52 +768,57 @@
 \RequirePackage{needspace}
 
 \newenvironment{didactics}[2][\relax]{%
-    \addvspace{\baselineskip}
-    \@tempcnta=\z@
-    \ifcsname didactics-\the\@didactics\endcsname
-      \@tempcnta=\csuse{didactics-\the\@didactics}%
-    \fi
-    \bgroup
-      \Needspace*{\dimexpr4\baselineskip\relax}%
-      \parindent=0pt
+  \addvspace{\baselineskip}
+  \@tempcnta=\z@
+  \ifcsname didactics-\the\@didactics\endcsname
+    \@tempcnta=\csuse{didactics-\the\@didactics}%
+  \fi
+  \bgroup
+    \renewenvironment{enumerate}[1][]{%
+      \begin{itemize}%
+    }{%
+      \end{itemize}%
+    }%
+    \Needspace*{\dimexpr4\baselineskip\relax}%
+    \parindent=0pt
+    \noindent
+    {%
       \noindent
-      {%
-        \noindent
-        \ifodd\@tempcnta
-          \hfill
-        \else
-          \smash{%
-            \llap{%
-              \raisebox{-5mm}{\includegraphics[height=6mm]{#1}}%
-              \hspace*{7.6mm}%
-            }%
-          }%
-        \fi
-        \minorDidacticsHeadingfamily\sbseries\large\char"200B \color{didacticslinegray}\special{PHPL_part_line}\color{black}\ignorespaces #2%
-      }%
-      \ifx#1\relax
+      \ifodd\@tempcnta
+        \hfill
       \else
-        \ifodd\@tempcnta
-          \smash{%
-            \rlap{%
-              \hspace*{8mm}%
-              \raisebox{-5mm}{\includegraphics[height=6mm]{#1}}%
-            }%
+        \smash{%
+          \llap{%
+            \raisebox{-5mm}{\includegraphics[height=6mm]{#1}}%
+            \hspace*{7.6mm}%
           }%
-        \fi
+        }%
       \fi
-      \par
-      \nopagebreak[4]%
-      \vspace{\baselineskip}%
-      \nopagebreak[4]%
-      \@writeDidacticsPage
-      \global\advance\@didactics\@ne
-      \didacticsContentfamily
-      \noindent\ignorespaces
+      \minorDidacticsHeadingfamily\sbseries\large\char"200B \color{didacticslinegray}\special{PHPL_part_line}\color{black}\ignorespaces #2%
+    }%
+    \ifx#1\relax
+    \else
+      \ifodd\@tempcnta
+        \smash{%
+          \rlap{%
+            \hspace*{8mm}%
+            \raisebox{-5mm}{\includegraphics[height=6mm]{#1}}%
+          }%
+        }%
+      \fi
+    \fi
+    \par
+    \nopagebreak[4]%
+    \vspace{\baselineskip}%
+    \nopagebreak[4]%
+    \@writeDidacticsPage
+    \global\advance\@didactics\@ne
+    \didacticsContentfamily
+    \noindent\ignorespaces
 }{%
-      \par
-    \egroup
-    \addvspace{\baselineskip}
+    \par
+  \egroup
+  \addvspace{\baselineskip}
 }
 
 \AfterEndEnvironment{didactics}{\@afterindentfalse\@afterheading}
