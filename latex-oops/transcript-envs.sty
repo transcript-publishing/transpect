@@ -765,6 +765,8 @@
   \@tempa
 }
 
+\RequirePackage{needspace}
+
 \newenvironment{didactics}[2][\relax]{%
     \addvspace{\baselineskip}
     \@tempcnta=\z@
@@ -772,6 +774,7 @@
       \@tempcnta=\csuse{didactics-\the\@didactics}%
     \fi
     \bgroup
+      \Needspace*{\dimexpr4\baselineskip\relax}%
       \parindent=0pt
       \noindent
       {%
@@ -799,10 +802,10 @@
           }%
         \fi
       \fi
-      \par%
-      \nopagebreak[4]
+      \par
+      \nopagebreak[4]%
       \vspace{\baselineskip}%
-      \nopagebreak[4]
+      \nopagebreak[4]%
       \@writeDidacticsPage
       \global\advance\@didactics\@ne
       \didacticsContentfamily
