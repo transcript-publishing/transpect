@@ -1103,7 +1103,15 @@
       <param regex-group="1"/>
     </rule>
   </regex>
+    
+  <!-- map technical symbols to Noto Mono font
+       https://redmine.le-tex.de/issues/19887 -->
   
+  <regex regex="[&#x2500;-&#x25ff;]">
+    <rule name="texttt" type="cmd">
+      <param/>
+    </rule>
+  </regex>
   <!-- medieval combining characters (junicode) -->
   
 <!--  <regex regex="(\p{L}[&#x2b0;-&#x2b8;&#x2c0;&#x2c1;&#x2e0;-&#x2ff;&#x318;-&#x325;&#x329;-&#x341;&#x1d9c;&#x1da0;&#x1dbb;&#x1dcd;-&#x1de6;&#x20dd;&#x2c7d;]+)">
