@@ -325,7 +325,8 @@
                               'TRGE':('Ubersetzer', '',                      'Translated from German by ',   'Traducido del alemán de ', 'Traduit de l&#8217;allemand de ',   '', ' and ', ' y ', ' et '),
                               'TREN':('Ubersetzer', 'Übersetzt aus dem Englischen von ',         '',    '',    '', ' und ', '', '', ''),
                               'TRFR':('Ubersetzer', 'Übersetzt aus dem Französischen von ',      '',    '',    '', ' und ', '', '', ''),
-                              'TRSP':('Ubersetzer', 'Übersetzt aus dem Spanischen von ',         '',    '',    '', ' und ', '', '', '')
+                              'TRSP':('Ubersetzer', 'Übersetzt aus dem Spanischen von ',         '',    '',    '', ' und ', '', '', ''),
+                              'SERI':('Reihenherausgeberinformationen', 'Herausgegeben von', 'Edited by', 'Editado por', 'Édité par', ' und ', ' and ', ' y ', ' et ')
                   }">
      <!--                             1: Keyname,        2: added info German, 3: English 4 Spanish 5 French (https://redmine.le-tex.de/issues/16459)-->
    </xsl:variable>
@@ -782,6 +783,42 @@
   <xsl:template match="*:serial"  mode="klopotek-to-keyword"  priority="2">
     <!-- https://redmine.le-tex.de/issues/17443-->
     <xsl:apply-templates select="*:memo | *:content" mode="#current"/>
+    <!-- Reihenherausgeber: REIHG/REIHGU is optional now (https://redmine.le-tex.de/issues/21095) . 
+         build  statement from  contributors with role SERI ("Reihe herausgegeben von") -->
+    <xsl:if test="not((*:memo | *:content)/*:text[@term]
+                                                 [@text_type = (if ($lang = '') then 'REIHG' else 'REIHGU')]
+                                                 [normalize-space()])">
+      <xsl:call-template name="series-editors-from-contributors"/>
+    </xsl:if>
+  </xsl:template>
+
+  <xsl:template name="series-editors-from-contributors">
+    <!-- context: serial -->
+    <xsl:variable name="lang-num" select="if ($lang = 'E') then 3 else
+                                          if ($lang = 'S') then 4 else
+                                          if ($lang = 'F') then 5 else 2" as="xs:integer"/>
+    <xsl:variable name="current-lookup" select="map:get($copyright-roles-lookup, 'SERI')" as="xs:string+"/>
+    <xsl:variable name="names" as="xs:string*">
+      <xsl:for-each select="*:copyright_holders/*:copyright_holder[@mention = 'Y'][*:cpr_type = 'SERI']">
+        <xsl:sort select="*:cpr_type/@seq_no" data-type="number" order="ascending"/>
+        <xsl:sequence select="string-join((*:first_name, *:last_name)[normalize-space()], ' ')[normalize-space()]"/>
+      </xsl:for-each>
+    </xsl:variable>
+    <xsl:if test="exists($names)">
+      <keyword role="{$current-lookup[1]}">
+        <para>
+          <xsl:value-of select="concat(
+                                  $current-lookup[$lang-num],
+                                  ' ',
+                                  if (count($names) gt 1)
+                                  then concat(string-join($names[position() lt last()], ', '),
+                                              $current-lookup[$lang-num + 4],
+                                              $names[last()])
+                                  else $names
+                                )"/>
+        </para>
+      </keyword>
+    </xsl:if>
   </xsl:template>
   
 <!-- https://redmine.le-tex.de/issues/17419
