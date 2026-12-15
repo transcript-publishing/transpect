@@ -228,6 +228,13 @@
     <xsl:processing-instruction name="{$pi-xml-name}" select="concat(replace(@role, '^ts', '\\'), ' ')"/>
   </xsl:template>
 
+  <xsl:template match="phrase[matches(@role, '^tslang')]" mode="hub:dissolve-sidebars-without-purpose">
+    <xsl:copy>
+      <xsl:attribute name="xml:lang" select="replace(@role, '^tslang', '')"/>
+        <xsl:apply-templates select="@* except @role, node()" mode="#current"/>
+    </xsl:copy>
+  </xsl:template>
+  
   <xsl:template match="para[not(@role)][not(matches(., '\S'))][@css:page-break-before]" mode="hub:split-at-tab">
     <xsl:text>&#xa;</xsl:text>
     <xsl:processing-instruction name="{$pi-xml-name}" select="'\newpage '"/>
