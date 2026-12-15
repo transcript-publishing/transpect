@@ -1179,8 +1179,14 @@
   
   <xsl:template match="processing-instruction()[name() = ($name-for-Tex-PI, 'latex')]
                                                [some $t in tokenize(., '\s') satisfies $t[contains(., 'logo-series-raisebox')]]" mode="xml2tex" priority="222"/>
+    
+    
+  <template context="dbk:phrase[@xml:lang = 'ar']">
+    <rule name="foreignlanguage{arabic}" type="cmd"  protect="true">
+      <param/>
+    </rule>
+  </template>
   
- 
  <charmap>
     <!-- https://redmine.le-tex.de/issues/18297 -->
    <char character="&#x2153;" string="$\frac{1}{3}$" context="*[ancestor-or-self::dbk:title]"/>
