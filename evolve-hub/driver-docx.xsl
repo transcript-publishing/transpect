@@ -235,6 +235,25 @@
     </xsl:copy>
   </xsl:template>
   
+<!--  <xsl:template match="phrase[matches(@role, '^tslang')]" mode="hub:dissolve-sidebars-without-purpose">
+    <xsl:variable name="context" select="."/>"
+    <xsl:variable name="lang" select="replace(@role, '^tslang', '')"/>
+    <xsl:variable name="splitted" as="item()*">
+      <xsl:analyze-string select="text()" regex="([‐/-])">
+        <xsl:matching-substring>
+          <xsl:sequence select="."/>
+        </xsl:matching-substring>
+        <xsl:non-matching-substring>
+          <xsl:element name="phrase">
+            <xsl:attribute name="xml:lang" select="$lang"/>
+            <xsl:sequence select="."/>
+          </xsl:element>
+        </xsl:non-matching-substring>
+      </xsl:analyze-string>
+    </xsl:variable>
+    <xsl:sequence select="reverse($splitted)"/>
+  </xsl:template>-->
+  
   <xsl:template match="para[not(@role)][not(matches(., '\S'))][@css:page-break-before]" mode="hub:split-at-tab">
     <xsl:text>&#xa;</xsl:text>
     <xsl:processing-instruction name="{$pi-xml-name}" select="'\newpage '"/>
