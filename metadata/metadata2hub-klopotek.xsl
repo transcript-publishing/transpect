@@ -812,9 +812,13 @@
                                   ' ',
                                   if (count($names) gt 1)
                                   then concat(string-join($names[position() lt last()], ', '),
+                                              (: serial comma in English, only for three or more names :)
+                                              if ($lang = 'E' and count($names) gt 2) then ',' else '',
                                               $current-lookup[$lang-num + 4],
                                               $names[last()])
-                                  else $names
+                                  else $names,
+                                  (: final period, not doubled after names like 'Doe Jr.' :)
+                                  if (ends-with($names[last()], '.')) then '' else '.'
                                 )"/>
         </para>
       </keyword>
